@@ -12,11 +12,10 @@ function checkPassword() {
         if (passwordInput != "letmein"){
         document.getElementById('message').textContent = 'wrong password';
         }   
+
+
+        
             else {
-
-
-
-
         document.getElementById('message').textContent = 'Corrrect Password';    
 
         }}}

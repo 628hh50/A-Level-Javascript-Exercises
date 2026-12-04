@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     // Get elements
     const generateButton = document.getElementById('generateButton');
-    const sequenceType = document.getElementById('sequenceType');
+    const sequenceDisplay = document.getElementById('sequenceDisplay');
     const stepInput = document.getElementById('stepInput');
     
     // Show/hide step input based on sequence type
