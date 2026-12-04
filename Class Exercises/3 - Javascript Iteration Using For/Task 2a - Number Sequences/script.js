@@ -2,9 +2,9 @@
 document.addEventListener('DOMContentLoaded', function() {
     // Get elements
     const generateButton = document.getElementById('generateButton');
-    const sequenceDisplay = document.getElementById('sequenceDisplay');
-    const stepInput = document.getElementById('stepInput');
-    
+    let stepInput = document.getElementById('stepInput');
+
+
     // Show/hide step input based on sequence type
     sequenceType.addEventListener('change', function() {
         stepInput.classList.toggle('hidden', this.value !== 'steps');
@@ -20,42 +20,48 @@ function generateSequence() {
     let maxNumber = parseInt(document.getElementById('maxNumber').value);
     let sequenceType = document.getElementById('sequenceType').value;
     let total = 0
-    let display = document.getElementById('sequenceDisplay').value;
+    let display = document.getElementById('sequenceDisplay');
 
     // TODO: Initialize array to store sequence
     let array1 = [];
     // TODO: Generate sequence based on type selected:
     // countUp: Use a for loop counting from 1 to N
-    if ()
+    if (sequenceType === 'countUp'){
     for (let i = 1; i <= maxNumber; i++){
         total += i;
-        display += `${i} + ${total} \n`;
-    }
+        display.textContent += `${i} \n`;
+    }}
 
     // countDown: Use a for loop counting from N down to 1
-    for (let i = 1; i <= maxNumber; i--){
-        total -= maxNumber;
+    else if (sequenceType === 'countDown'){
+    for (let i = maxNumber; i <= maxNumber; i--){
+        total -= i;
+        display.textContent -=  `${maxNumber} - ${i}` 
+        console.log(maxNumber)
         console.log(total)
-        display -=  `${i} - ${maxNumber}` 
-    }
+        console.log(i)
+    }}
 
     // steps: Use a for loop with custom step value
+    else if (sequenceType === 'steps'){
     for (let i = 1; i <= maxNumber; i+stepInput) {
         total += stepInput
         display += `${i}+ ${stepInput}`
-    }    
+    }}    
 
     // even: Use a for loop with if statement to check even numbers
-     for (let i = 1; i <= maxNumber; i++) {
+    else if (sequenceType === 'even'){
+    for (let i = 1; i <= maxNumber; i++) {
         if (maxNumber % 2 === 0) {
             equal = "even"
         } else {
             equal = "not even"        
         }
-     }
+     }}
 
     // odd: Use a for loop with if statement to check odd numbers
-     for (let i = 1; i <= maxNumber; i++){
+    else if (sequenceType = 'odd') { 
+    for (let i = 1; i <= maxNumber; i++){
      if (maxNumber % 2 === 0) {
      equal = "even"
      }
@@ -63,7 +69,8 @@ function generateSequence() {
     else {
     equal = "not even"    
         } 
-     }
+    }
+}
     // TODO: Calculate sum of sequence
    let sum = 0;
    for (let i = 1; i <= maxNumber; i++){
