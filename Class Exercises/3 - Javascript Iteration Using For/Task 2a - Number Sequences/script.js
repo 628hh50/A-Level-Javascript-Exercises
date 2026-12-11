@@ -34,19 +34,19 @@ function generateSequence() {
 
     // countDown: Use a for loop counting from N down to 1
     else if (sequenceType === 'countDown'){
-    for (let i = maxNumber; i <= maxNumber; i--){
+    for (let i = 1; i <= maxNumber; i--){
         total -= i;
-        display.textContent -=  `${maxNumber} - ${i}` 
-        console.log(maxNumber)
+        display.textContent +=  `${maxNumber} - ${i}` 
         console.log(total)
         console.log(i)
+        console.log(maxNumber)
     }}
 
     // steps: Use a for loop with custom step value
     else if (sequenceType === 'steps'){
     for (let i = 1; i <= maxNumber; i+stepInput) {
         total += stepInput
-        display += `${i}+ ${stepInput}`
+        display += `${i} + ${stepInput}`
     }}    
 
     // even: Use a for loop with if statement to check even numbers
@@ -76,7 +76,7 @@ function generateSequence() {
    for (let i = 1; i <= maxNumber; i++){
    }
     
-    // TODO: Display sequence, count of numbers, and sum
+    // TODO: Display sequence, count of numbers, and sum // 
     document.getElementById("sequenceDisplay").innertext = display;
     document.getElementById("sum").innertext = display;
     document.getElementById("count").innertext = display;  

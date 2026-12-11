@@ -10,6 +10,8 @@ button.addEventListener('click', () => {
 function checkPassword() {
         while (passwordInput != "letmein") {
         if (passwordInput != "letmein"){
+        console.log(passwordInput)
+        console.log(button)
         document.getElementById('message').textContent = 'wrong password';
         }   
 
